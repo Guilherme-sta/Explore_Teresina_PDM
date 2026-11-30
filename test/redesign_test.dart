@@ -60,6 +60,7 @@ void main() {
         ),
       );
       expect(find.text('Descubra a cidade verde'), findsOneWidget);
+      expect(tester.getSize(find.byType(FilledButton)).height, 56);
       for (var page = 0; page < 2; page++) {
         await tester.tap(find.text('Continuar'));
         await tester.pumpAndSettle();

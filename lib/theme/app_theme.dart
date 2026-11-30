@@ -14,6 +14,8 @@ abstract final class AppTheme {
   static ThemeData get light {
     final base = ThemeData(
       fontFamily: 'Plus Jakarta Sans',
+      visualDensity: VisualDensity.standard,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       colorScheme: ColorScheme.fromSeed(seedColor: purple).copyWith(
         primary: purple,
         onPrimary: Colors.white,
@@ -45,6 +47,12 @@ abstract final class AppTheme {
           minimumSize: const Size(56, 56),
           shape: const StadiumBorder(),
         ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
