@@ -220,7 +220,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
               child: PointerInterceptor(
                 child: Column(
                   children: [
-                    FloatingActionButton.small(
+                    FloatingActionButton(
                       heroTag: null,
                       tooltip: _satellite ? 'Ver mapa' : 'Ver satélite',
                       onPressed: () => setState(() => _satellite = !_satellite),

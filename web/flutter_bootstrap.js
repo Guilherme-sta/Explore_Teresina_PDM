@@ -7,6 +7,8 @@ async function startExploreTeresina() {
     const endpoint = new URL("https://maps.googleapis.com/maps/api/js");
     endpoint.searchParams.set("key", key);
     endpoint.searchParams.set("loading", "async");
+    endpoint.searchParams.set("language", "pt-BR");
+    endpoint.searchParams.set("region", "BR");
     endpoint.searchParams.set("callback", "exploreTeresinaMapsCallback");
     window.exploreTeresinaMapsReady = await new Promise((resolve) => {
       const timeout = setTimeout(() => resolve(false), 8000);

@@ -97,7 +97,6 @@ class _ExplorePageState extends State<ExplorePage> {
                                 id: 'ponte-estaiada',
                                 protectText: true,
                               ),
-                              const ColoredBox(color: Color(0x7d271352)),
                               Material(
                                 type: MaterialType.transparency,
                                 child: InkWell(

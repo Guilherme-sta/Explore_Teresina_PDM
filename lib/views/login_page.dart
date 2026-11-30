@@ -40,9 +40,20 @@ class _LoginPageState extends State<LoginPage> {
     try {
       await action();
     } on FirebaseAuthException catch (e) {
-      _message(e.message ?? 'Não foi possível entrar.');
-    } catch (e) {
-      _message('Não foi possível concluir o acesso. $e');
+      _message(switch (e.code) {
+        'invalid-email' => 'Informe um endereço de e-mail válido.',
+        'invalid-credential' ||
+        'wrong-password' ||
+        'user-not-found' => 'Confira o e-mail e a senha.',
+        'email-already-in-use' => 'Este e-mail já tem uma conta.',
+        'weak-password' => 'Escolha uma senha com pelo menos seis caracteres.',
+        'too-many-requests' => 'Muitas tentativas. Aguarde e tente novamente.',
+        'network-request-failed' => 'Confira sua conexão e tente novamente.',
+        'popup-closed-by-user' => 'A janela de acesso com Google foi fechada.',
+        _ => 'Não foi possível concluir o acesso.',
+      });
+    } catch (_) {
+      _message('Não foi possível concluir o acesso.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }

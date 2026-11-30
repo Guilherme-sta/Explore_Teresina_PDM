@@ -108,8 +108,8 @@ class FilteredPhoto extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0x991e132d),
-                  Color(0x351e132d),
+                  Color(0xa51e132d),
+                  Color(0xa01e132d),
                   Color(0xd51e132d),
                 ],
               ),
