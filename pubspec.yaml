@@ -13,14 +13,18 @@ dependencies:
   firebase_core: ^5.2.0
   flutter:
     sdk: flutter
+  flutter_svg: ^2.5.1
   geolocator: ^14.1.2
   go_router: ^18.1.4
   google_fonts: ^9.0.0
   google_maps_flutter: ^2.19.0
   google_sign_in: ^7.2.0
   http: ^1.6.0
+  pointer_interceptor: ^0.10.1+3
   provider: ^6.1.5+1
   share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -31,3 +35,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/logo/
+    - assets/icones/
+    - assets/icones/categorias/
+    - assets/png/pins/
+    - assets/images/locais/
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf
