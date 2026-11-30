@@ -11,6 +11,10 @@ class TouristSpot {
     this.imageUrl,
     this.position,
     this.featured = false,
+    this.openingHours,
+    this.entryFee,
+    this.gallery = const [],
+    this.photoCredit,
   });
 
   final String id;
@@ -21,44 +25,65 @@ class TouristSpot {
   final String? imageUrl;
   final LatLng? position;
   final bool featured;
+  final String? openingHours;
+  final String? entryFee;
+  final List<String> gallery;
+  final String? photoCredit;
 
   factory TouristSpot.fromDocument(
     QueryDocumentSnapshot<Map<String, dynamic>> document,
-  ) {
-    final data = document.data();
+  ) => TouristSpot.fromData(document.id, document.data());
+
+  factory TouristSpot.fromData(String id, Map<String, dynamic> data) {
     final location = data['location'];
-    LatLng? position;
-    if (location is GeoPoint) {
-      position = LatLng(location.latitude, location.longitude);
-    } else if (location is Map &&
-        location['latitude'] is num &&
-        location['longitude'] is num) {
-      position = LatLng(
-        (location['latitude'] as num).toDouble(),
-        (location['longitude'] as num).toDouble(),
-      );
-    } else if (data['latitude'] is num && data['longitude'] is num) {
-      position = LatLng(
-        (data['latitude'] as num).toDouble(),
-        (data['longitude'] as num).toDouble(),
-      );
-    }
+    final position = switch (location) {
+      GeoPoint() => _coordinates(location.latitude, location.longitude),
+      Map() => _coordinates(location['latitude'], location['longitude']),
+      _ => null,
+    };
+    final gallery = data['gallery'];
+    final entryFee = data['entryFee'];
     return TouristSpot(
-      id: document.id,
-      name: data['name'] as String? ?? 'Local turístico',
+      id: id,
+      name: _text(data['name']) ?? 'Local turístico',
       category:
-          data['category'] as String? ??
-          data['categoryName'] as String? ??
-          data['categoryId'] as String? ??
+          _text(data['category']) ??
+          _text(data['categoryName']) ??
+          _text(data['categoryId']) ??
           'Ponto turístico',
-      description: data['description'] as String? ?? '',
-      address: data['address'] as String? ?? 'Teresina, PI',
+      description: _text(data['description']) ?? '',
+      address: _text(data['address']) ?? 'Teresina, PI',
       imageUrl:
-          data['imageUrl'] as String? ??
-          data['image'] as String? ??
-          data['imageAsset'] as String?,
-      position: position,
-      featured: data['isFeatured'] as bool? ?? false,
+          _text(data['imageUrl']) ??
+          _text(data['image']) ??
+          _text(data['imageAsset']),
+      position: position ?? _coordinates(data['latitude'], data['longitude']),
+      featured: data['isFeatured'] == true,
+      openingHours: _text(data['openingHours']),
+      entryFee: entryFee is num && entryFee.isFinite
+          ? 'R\$ ${entryFee.toStringAsFixed(2).replaceAll('.', ',')}'
+          : _text(entryFee),
+      gallery: gallery is Iterable
+          ? List.unmodifiable(gallery.map(_text).whereType<String>())
+          : const [],
+      photoCredit: _text(data['photoCredit']),
     );
+  }
+
+  static String? _text(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value.trim() : null;
+
+  static LatLng? _coordinates(Object? lat, Object? lng) {
+    if (lat is! num ||
+        lng is! num ||
+        !lat.isFinite ||
+        !lng.isFinite ||
+        lat < -90 ||
+        lat > 90 ||
+        lng < -180 ||
+        lng > 180) {
+      return null;
+    }
+    return LatLng(lat.toDouble(), lng.toDouble());
   }
 }
