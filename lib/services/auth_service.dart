@@ -10,7 +10,7 @@ class AuthService {
     if (!kIsWeb) await _google.initialize();
   }
 
-  Stream<User?> get userChanges => _auth.authStateChanges();
+  Stream<User?> get userChanges => _auth.userChanges();
   User? get currentUser => _auth.currentUser;
 
   Future<void> signIn(String email, String password) async {
