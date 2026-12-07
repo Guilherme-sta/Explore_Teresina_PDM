@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-
 import 'controllers/auth_controller.dart';
 import 'firebase_options.dart';
 import 'theme/app_theme.dart';

@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-
 import 'maps_availability_native.dart'
     if (dart.library.js_interop) 'maps_availability_web.dart';
 import 'place_widgets.dart';

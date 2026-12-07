@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
 import '../controllers/places_controller.dart';
 import '../models/tourist_spot.dart';
 import '../services/places_service.dart';

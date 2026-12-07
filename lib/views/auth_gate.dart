@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
 import '../controllers/auth_controller.dart';
 import 'login_page.dart';
 import 'main_shell.dart';

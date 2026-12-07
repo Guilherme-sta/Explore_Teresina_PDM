@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../models/tourist_spot.dart';
 import '../widgets/place_widgets.dart';
 

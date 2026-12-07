@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../models/tourist_spot.dart';
 import '../theme/app_theme.dart';
 import '../theme/category_style.dart';
@@ -40,7 +39,6 @@ class SpotDetailsPage extends StatelessWidget {
         return;
       }
     } catch (_) {
-      // Some platforms have no application available for this URL.
     }
     if (context.mounted) {
       _failure(context, 'Não foi possível abrir o Google Maps.');

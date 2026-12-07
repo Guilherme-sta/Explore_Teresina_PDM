@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
-
 import '../models/tourist_spot.dart';
 import '../theme/category_style.dart';
 import '../widgets/place_widgets.dart';
@@ -64,7 +63,6 @@ class PlacesMapPageState extends State<PlacesMapPage> {
           await BitmapDescriptor.asset(config, style.pin, width: 55),
         );
       } catch (_) {
-        // Google Maps can still display its default marker.
       }
     }
     BitmapDescriptor? locationPin;
@@ -75,7 +73,6 @@ class PlacesMapPageState extends State<PlacesMapPage> {
         width: 32,
       );
     } catch (_) {
-      // Use a default marker.
     }
     if (mounted) {
       setState(() {
@@ -139,7 +136,6 @@ class PlacesMapPageState extends State<PlacesMapPage> {
     final location = _location;
     return LayoutBuilder(
       builder: (context, bounds) {
-        // The platform view stays mounted when changing tabs.
         return Stack(
           fit: StackFit.expand,
           children: [
