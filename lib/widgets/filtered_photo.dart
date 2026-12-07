@@ -18,6 +18,24 @@ const localPhotoCredits = <String, String>{
   'parque-lagoas-do-norte':
       'Mauricio Pokemon / MTur Destinos · domínio público',
   'zoobotanico-teresina': 'Almanaque Lusofonista · domínio público',
+  'matriz-fatima-santos-francisco-jacinta':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'paroquia-santa-edwiges':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'mercado-mafua':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'mercado-renascenca':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'mercado-parque-piaui':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'teatro-do-boi':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'centro-cultural-efata':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'cooperart-poty':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
+  'casa-do-cantador':
+      'Foto do usuário · uso interno (sem crédito de licença livre confirmado)',
 };
 
 class FilteredPhoto extends StatelessWidget {

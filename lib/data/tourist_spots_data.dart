@@ -25,17 +25,6 @@ const touristSpotsDemo = <TouristSpot>[
     entryFee: 'Gratuito',
   ),
   TouristSpot(
-    id: 'paroquia-fatima-gurupi',
-    name: 'Paróquia Nossa Senhora de Fátima (Gurupi)',
-    category: 'Ponto turístico',
-    description:
-        'Paróquia de Nossa Senhora de Fátima e do Santo Rosário, no Gurupi.',
-    address: 'Bairro Gurupi, Teresina - PI',
-    position: LatLng(-5.0891707, -42.7348138),
-    openingHours: 'Missas: sex, 18h30; dom, 7h e 19h',
-    entryFee: 'Gratuito',
-  ),
-  TouristSpot(
     id: 'paroquia-santa-edwiges',
     name: 'Paróquia de Santa Edwiges',
     category: 'Ponto turístico',
@@ -76,16 +65,6 @@ const touristSpotsDemo = <TouristSpot>[
     position: LatLng(-5.0381208, -42.7768648),
     openingHours: 'Qua a dom, 7h às 21h (animais até 17h)',
     entryFee: r'R$ 10,00 (meia R$ 5,00)',
-  ),
-  TouristSpot(
-    id: 'parque-dos-correios',
-    name: 'Parque dos Correios',
-    category: 'Natureza',
-    description: 'Área verde de bairro para caminhadas e convivência.',
-    address: 'Teresina - PI',
-    position: LatLng(-5.1055032, -42.7556814),
-    openingHours: 'Diariamente, 6h às 18h',
-    entryFee: 'Gratuito',
   ),
   TouristSpot(
     id: 'parque-potycabana',
