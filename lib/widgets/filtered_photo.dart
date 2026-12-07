@@ -10,6 +10,14 @@ const localPhotoCredits = <String, String>{
   'museu-do-piaui': 'Almanaque Lusofonista · CC BY 3.0 BR',
   'theatro-quatro-de-setembro': 'Almanaque Lusofonista · CC BY 3.0 BR',
   'central-artesanato': 'Bimaldo · CC BY-SA 4.0',
+  'palacio-de-karnak': 'Moura Alves / MTur Destinos · domínio público',
+  'estacao-ferroviaria-teresina':
+      'Moura Alves / MTur Destinos · domínio público',
+  'museu-dom-avelar': 'Almanaque Lusofonista · CC0',
+  'teatro-joao-paulo-ii': 'Moacir Ximenes · domínio público',
+  'parque-lagoas-do-norte':
+      'Mauricio Pokemon / MTur Destinos · domínio público',
+  'zoobotanico-teresina': 'Almanaque Lusofonista · domínio público',
 };
 
 class FilteredPhoto extends StatelessWidget {

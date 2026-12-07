@@ -14,15 +14,66 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _emailFocus = FocusNode();
+  final _passwordFocus = FocusNode();
   final _auth = AuthController();
   bool _loading = false;
   bool _hidePassword = true;
+  bool _submitted = false;
+  bool _emailTouched = false;
+  bool _passwordTouched = false;
+
+  static final _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
+
+  @override
+  void initState() {
+    super.initState();
+    _emailFocus.addListener(() {
+      if (mounted && !_emailFocus.hasFocus && !_emailTouched) {
+        setState(() => _emailTouched = true);
+      }
+    });
+    _passwordFocus.addListener(() {
+      if (mounted && !_passwordFocus.hasFocus && !_passwordTouched) {
+        setState(() => _passwordTouched = true);
+      }
+    });
+  }
 
   @override
   void dispose() {
     _email.dispose();
     _password.dispose();
+    _emailFocus.dispose();
+    _passwordFocus.dispose();
     super.dispose();
+  }
+
+  String? _emailRule(String value) {
+    final email = value.trim();
+    if (email.isEmpty) return 'Informe seu e-mail.';
+    if (!_emailPattern.hasMatch(email)) {
+      return 'Informe um endereço de e-mail válido.';
+    }
+    return null;
+  }
+
+  String? _passwordRule(String value) =>
+      value.isEmpty ? 'Informe sua senha.' : null;
+
+  String? get _emailError =>
+      _submitted || _emailTouched ? _emailRule(_email.text) : null;
+
+  String? get _passwordError =>
+      _submitted || _passwordTouched ? _passwordRule(_password.text) : null;
+
+  Future<void> _signIn() async {
+    setState(() => _submitted = true);
+    if (_emailRule(_email.text) != null ||
+        _passwordRule(_password.text) != null) {
+      return;
+    }
+    await _run(() => _auth.signIn(_email.text.trim(), _password.text));
   }
 
   void _message(String text) {
@@ -63,21 +114,27 @@ class _LoginPageState extends State<LoginPage> {
       children: [
         TextField(
           controller: _email,
+          focusNode: _emailFocus,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
             labelText: 'E-mail',
-            prefixIcon: AppIcon(AppIcons.email),
+            prefixIcon: const AppIcon(AppIcons.email),
+            errorText: _emailError,
           ),
         ),
         const SizedBox(height: 14),
         TextField(
           controller: _password,
+          focusNode: _passwordFocus,
           obscureText: _hidePassword,
           autofillHints: const [AutofillHints.password],
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: 'Senha',
             prefixIcon: const AppIcon(AppIcons.senha),
+            errorText: _passwordError,
             suffixIcon: IconButton(
               tooltip: _hidePassword ? 'Mostrar senha' : 'Ocultar senha',
               onPressed: () => setState(() => _hidePassword = !_hidePassword),
@@ -95,11 +152,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         FilledButton(
-          onPressed: _loading
-              ? null
-              : () => _run(
-                  () => _auth.signIn(_email.text.trim(), _password.text),
-                ),
+          onPressed: _loading ? null : _signIn,
           child: _loading
               ? const SizedBox(
                   height: 20,
