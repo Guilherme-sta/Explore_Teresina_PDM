@@ -44,21 +44,14 @@ class PlacesService {
         'category': spot.category,
         'address': spot.address,
         'description': spot.description,
+        'openingHours': spot.openingHours,
+        'entryFee': spot.entryFee,
         'imageUrl': spot.imageUrl,
         'latitude': spot.position?.latitude,
         'longitude': spot.position?.longitude,
         'createdAt': FieldValue.serverTimestamp(),
       });
     }
-  }
-
-  Future<void> saveProfile(User user) {
-    return _db.collection('users').doc(user.uid).set({
-      'name': user.displayName ?? '',
-      'email': user.email ?? '',
-      'photoUrl': user.photoURL ?? '',
-      'lastLoginAt': FieldValue.serverTimestamp(),
-    }, SetOptions(merge: true));
   }
 
   Stream<List<Map<String, dynamic>>> watchFavorites() {

@@ -4,6 +4,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 import '../models/tourist_spot.dart';
 import '../theme/category_style.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/place_widgets.dart';
 import '../widgets/spot_map.dart';
 
@@ -62,8 +63,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
           await BitmapDescriptor.asset(config, style.pin, width: 38),
           await BitmapDescriptor.asset(config, style.pin, width: 55),
         );
-      } catch (_) {
-      }
+      } catch (_) {}
     }
     BitmapDescriptor? locationPin;
     try {
@@ -72,8 +72,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
         'assets/png/pins/voce-esta-aqui@3x.png',
         width: 32,
       );
-    } catch (_) {
-    }
+    } catch (_) {}
     if (mounted) {
       setState(() {
         _pins.addAll(pins);
@@ -212,7 +211,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
             ),
             Positioned(
               right: 14,
-              bottom: selected == null ? 30 : 132,
+              bottom: selected == null ? 30 : 172,
               child: PointerInterceptor(
                 child: Column(
                   children: [
@@ -220,7 +219,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
                       heroTag: null,
                       tooltip: _satellite ? 'Ver mapa' : 'Ver satélite',
                       onPressed: () => setState(() => _satellite = !_satellite),
-                      child: const Icon(Icons.layers_outlined),
+                      child: const AppIcon(AppIcons.camadas),
                     ),
                     const SizedBox(height: 8),
                     FloatingActionButton(
@@ -229,7 +228,7 @@ class PlacesMapPageState extends State<PlacesMapPage> {
                       onPressed: _locating ? null : locate,
                       child: _locating
                           ? const CircularProgressIndicator()
-                          : const Icon(Icons.my_location),
+                          : const AppIcon(AppIcons.minhaLocalizacao),
                     ),
                   ],
                 ),

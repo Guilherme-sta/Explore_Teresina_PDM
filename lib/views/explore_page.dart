@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/tourist_spot.dart';
 import '../theme/app_theme.dart';
 import '../theme/category_style.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/filtered_photo.dart';
 import '../widgets/place_widgets.dart';
 
@@ -128,8 +129,8 @@ class _ExplorePageState extends State<ExplorePage> {
                                             ],
                                           ),
                                         ),
-                                        Icon(
-                                          Icons.near_me_outlined,
+                                        AppIcon(
+                                          AppIcons.minhaLocalizacao,
                                           color: Colors.white,
                                         ),
                                       ],
@@ -187,7 +188,7 @@ class _ExplorePageState extends State<ExplorePage> {
               else if (widget.error || filtered.isEmpty)
                 SliverToBoxAdapter(
                   child: EmptyState(
-                    icon: widget.error ? Icons.cloud_off : Icons.search_off,
+                    icon: widget.error ? AppIcons.offline : AppIcons.buscar,
                     message: widget.error
                         ? 'Não foi possível carregar os lugares.'
                         : 'Nenhum lugar encontrado.',

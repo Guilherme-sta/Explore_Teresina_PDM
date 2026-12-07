@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../models/tourist_spot.dart';
 import '../theme/app_theme.dart';
 import '../theme/category_style.dart';
+import 'app_icon.dart';
 import 'filtered_photo.dart';
 
 class SpotFilters extends StatelessWidget {
@@ -30,7 +31,7 @@ class SpotFilters extends StatelessWidget {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           hintText: 'Busque por nome ou categoria',
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const AppIcon(AppIcons.buscar),
           suffixIcon: onClear == null
               ? null
               : IconButton(
@@ -52,7 +53,7 @@ class SpotFilters extends StatelessWidget {
                     child: ChoiceChip(
                       backgroundColor: Colors.white,
                       avatar: style == null
-                          ? const Icon(Icons.apps, size: 18)
+                          ? const AppIcon(AppIcons.todos, size: 18)
                           : SvgPicture.asset(
                               style.icon,
                               width: 18,
@@ -109,6 +110,39 @@ class CategoryLabel extends StatelessWidget {
   }
 }
 
+class SpotInfoLine extends StatelessWidget {
+  const SpotInfoLine({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.tooltip,
+  });
+  final String icon;
+  final String text;
+  final String? tooltip;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: tooltip,
+    child: Row(
+      children: [
+        AppIcon(icon, size: 14, color: AppTheme.muted),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+const notInformed = 'Não informado';
+
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton({
     super.key,
@@ -126,7 +160,7 @@ class FavoriteButton extends StatelessWidget {
       foregroundColor: AppTheme.darkPurple,
     ),
     onPressed: onPressed,
-    icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+    icon: AppIcon(saved ? AppIcons.favoritoCheio : AppIcons.favorito),
   );
 }
 
@@ -152,15 +186,9 @@ class PlaceCard extends StatelessWidget {
     final photo = Hero(tag: heroTag, child: FilteredPhoto.spot(spot));
     final title = Text(
       spot.name,
-      maxLines: 2,
+      maxLines: compact ? 1 : 2,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(fontWeight: FontWeight.w800),
-    );
-    final address = Text(
-      spot.address,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(color: AppTheme.muted, fontSize: 12),
     );
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,7 +198,25 @@ class PlaceCard extends StatelessWidget {
         const SizedBox(height: 4),
         title,
         const SizedBox(height: 4),
-        address,
+        if (!compact) ...[
+          SpotInfoLine(
+            icon: AppIcons.local,
+            text: spot.address,
+            tooltip: 'Endereço',
+          ),
+          const SizedBox(height: 2),
+        ],
+        SpotInfoLine(
+          icon: AppIcons.relogio,
+          text: spot.openingHours ?? notInformed,
+          tooltip: 'Horário de funcionamento',
+        ),
+        const SizedBox(height: 2),
+        SpotInfoLine(
+          icon: AppIcons.entrada,
+          text: spot.entryFee ?? notInformed,
+          tooltip: 'Custo de entrada',
+        ),
       ],
     );
     final heart = FavoriteButton(saved: saved, onPressed: onFavorite);
@@ -195,20 +241,26 @@ class PlaceCard extends StatelessWidget {
                   Padding(padding: const EdgeInsets.all(12), child: info),
                 ],
               )
-            : Row(
-                children: [
-                  SizedBox(width: 96, height: 108, child: photo),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: info,
+            : IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 108),
+                      child: SizedBox(width: 96, child: photo),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: heart,
-                  ),
-                ],
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: info,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Center(child: heart),
+                    ),
+                  ],
+                ),
               ),
       ),
     );
@@ -222,7 +274,7 @@ class EmptyState extends StatelessWidget {
     required this.message,
     this.action,
   });
-  final IconData icon;
+  final String icon;
   final String message;
   final Widget? action;
 
@@ -233,7 +285,7 @@ class EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: AppTheme.purple, size: 42),
+          AppIcon(icon, color: AppTheme.purple, size: 42),
           const SizedBox(height: AppTheme.gap),
           Text(message, textAlign: TextAlign.center),
           if (action != null) ...[

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'maps_availability_native.dart'
     if (dart.library.js_interop) 'maps_availability_web.dart';
+import 'app_icon.dart';
 import 'place_widgets.dart';
 
 class SpotMap extends StatelessWidget {
@@ -28,7 +29,7 @@ class SpotMap extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!available) {
       return const EmptyState(
-        icon: Icons.map_outlined,
+        icon: AppIcons.mapa,
         message: 'Mapa indisponível nesta versão Web.',
       );
     }

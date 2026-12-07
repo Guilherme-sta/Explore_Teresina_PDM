@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/tourist_spot.dart';
 import '../theme/app_theme.dart';
 import '../theme/category_style.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/filtered_photo.dart';
 import '../widgets/place_widgets.dart';
 import '../widgets/spot_map.dart';
@@ -38,8 +39,7 @@ class SpotDetailsPage extends StatelessWidget {
       if (await launchUrl(_directions, mode: LaunchMode.externalApplication)) {
         return;
       }
-    } catch (_) {
-    }
+    } catch (_) {}
     if (context.mounted) {
       _failure(context, 'Não foi possível abrir o Google Maps.');
     }
@@ -102,14 +102,14 @@ class SpotDetailsPage extends StatelessWidget {
                             IconButton.filledTonal(
                               tooltip: 'Voltar',
                               onPressed: () => Navigator.pop(context),
-                              icon: const Icon(Icons.arrow_back),
+                              icon: const AppIcon(AppIcons.voltar),
                             ),
                             const Spacer(),
                             Builder(
                               builder: (context) => IconButton.filledTonal(
                                 tooltip: 'Compartilhar',
                                 onPressed: () => _share(context),
-                                icon: const Icon(Icons.ios_share),
+                                icon: const AppIcon(AppIcons.compartilhar),
                               ),
                             ),
                             StreamBuilder<Set<String>>(
@@ -164,27 +164,43 @@ class SpotDetailsPage extends StatelessWidget {
                       const SizedBox(height: 18),
                       Text(spot.description),
                     ],
-                    const SizedBox(height: 14),
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.place_outlined),
-                      title: const Text('Endereço'),
-                      subtitle: Text(spot.address),
+                    const SizedBox(height: 18),
+                    Text(
+                      'Informações',
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800),
                     ),
-                    if (spot.openingHours case final hours?)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.schedule),
-                        title: const Text('Horário'),
-                        subtitle: Text(hours),
+                    const SizedBox(height: 8),
+                    Card(
+                      margin: EdgeInsets.zero,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          children: [
+                            _InfoTile(
+                              icon: CategoryStyle.from(spot.category).icon,
+                              label: 'Nome',
+                              value: spot.name,
+                            ),
+                            _InfoTile(
+                              icon: AppIcons.relogio,
+                              label: 'Horário de funcionamento',
+                              value: spot.openingHours ?? notInformed,
+                            ),
+                            _InfoTile(
+                              icon: AppIcons.entrada,
+                              label: 'Custo de entrada',
+                              value: spot.entryFee ?? notInformed,
+                            ),
+                            _InfoTile(
+                              icon: AppIcons.local,
+                              label: 'Endereço',
+                              value: spot.address,
+                            ),
+                          ],
+                        ),
                       ),
-                    if (spot.entryFee case final fee?)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.confirmation_number_outlined),
-                        title: const Text('Entrada'),
-                        subtitle: Text(fee),
-                      ),
+                    ),
                     if (spot.gallery.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Text(
@@ -213,31 +229,19 @@ class SpotDetailsPage extends StatelessWidget {
                       ),
                     ],
                     if (position != null) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(AppTheme.radius),
                         child: SizedBox(
                           height: 190,
-                          child: SpotMap(
-                            initialCameraPosition: CameraPosition(
-                              target: position,
-                              zoom: 15,
-                            ),
-                            compact: true,
-                            markers: {
-                              Marker(
-                                markerId: MarkerId(spot.id),
-                                position: position,
-                              ),
-                            },
-                          ),
+                          child: _DetailsMap(spot: spot, position: position),
                         ),
                       ),
                     ],
                     const SizedBox(height: 16),
                     FilledButton.icon(
                       onPressed: () => _openMaps(context),
-                      icon: const Icon(Icons.directions_outlined),
+                      icon: const AppIcon(AppIcons.comoChegar),
                       label: const Text('Como chegar'),
                     ),
                   ],
@@ -249,4 +253,79 @@ class SpotDetailsPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _InfoTile extends StatelessWidget {
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+  final String icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: AppIcon(icon, color: AppTheme.purple),
+    title: Text(
+      label,
+      style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+    ),
+    subtitle: Text(
+      value,
+      style: const TextStyle(
+        color: AppTheme.ink,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
+}
+
+class _DetailsMap extends StatefulWidget {
+  const _DetailsMap({required this.spot, required this.position});
+  final TouristSpot spot;
+  final LatLng position;
+
+  @override
+  State<_DetailsMap> createState() => _DetailsMapState();
+}
+
+class _DetailsMapState extends State<_DetailsMap> {
+  BitmapDescriptor? _pin;
+  bool _loading = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (SpotMap.available && !_loading) {
+      _loading = true;
+      _loadPin();
+    }
+  }
+
+  Future<void> _loadPin() async {
+    try {
+      final pin = await BitmapDescriptor.asset(
+        createLocalImageConfiguration(context),
+        CategoryStyle.from(widget.spot.category).pin,
+        width: 44,
+      );
+      if (mounted) setState(() => _pin = pin);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) => SpotMap(
+    initialCameraPosition: CameraPosition(target: widget.position, zoom: 15),
+    compact: true,
+    markers: {
+      Marker(
+        markerId: MarkerId(widget.spot.id),
+        position: widget.position,
+        icon: _pin ?? BitmapDescriptor.defaultMarker,
+      ),
+    },
+  );
 }

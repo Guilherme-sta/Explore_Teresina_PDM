@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/tourist_spot.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/place_widgets.dart';
 
 class FavoritesPage extends StatelessWidget {
@@ -28,11 +29,11 @@ class FavoritesPage extends StatelessWidget {
         child: switch ((loading, error, spots.isEmpty)) {
           (true, _, _) => const CircularProgressIndicator(),
           (_, true, _) => const EmptyState(
-            icon: Icons.cloud_off,
+            icon: AppIcons.offline,
             message: 'Não foi possível carregar os salvos.',
           ),
           (_, _, true) => EmptyState(
-            icon: Icons.favorite_border,
+            icon: AppIcons.favorito,
             message: 'Você ainda não salvou nenhum lugar.',
             action: FilledButton(
               onPressed: explore,

@@ -1,8 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../widgets/app_icon.dart';
+
 import '../controllers/places_controller.dart';
+import '../controllers/profile_controller.dart';
 import '../models/tourist_spot.dart';
-import '../services/places_service.dart';
 import 'explore_page.dart';
 import 'favorites_page.dart';
 import 'map_page.dart';
@@ -28,7 +30,7 @@ class _MainShellState extends State<MainShell> {
   @override
   void initState() {
     super.initState();
-    PlacesService().saveProfile(widget.user).catchError((Object _) {});
+    ProfileController().saveLogin(widget.user).catchError((Object _) {});
   }
 
   void _openTab(int tab) => setState(() => _tab = tab);
@@ -128,6 +130,8 @@ class _MainShellState extends State<MainShell> {
                     user: widget.user,
                     saved: favorites.length,
                     mapped: spots.where((spot) => spot.position != null).length,
+                    spots: spots,
+                    open: open,
                   ),
                 ],
               ),
@@ -136,23 +140,23 @@ class _MainShellState extends State<MainShell> {
                 onDestinationSelected: _openTab,
                 destinations: const [
                   NavigationDestination(
-                    icon: Icon(Icons.home_outlined),
-                    selectedIcon: Icon(Icons.home),
+                    icon: AppIcon(AppIcons.inicio),
+                    selectedIcon: AppIcon(AppIcons.inicio),
                     label: 'Início',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.map_outlined),
-                    selectedIcon: Icon(Icons.map),
+                    icon: AppIcon(AppIcons.mapa),
+                    selectedIcon: AppIcon(AppIcons.mapa),
                     label: 'Mapa',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.favorite_border),
-                    selectedIcon: Icon(Icons.favorite),
+                    icon: AppIcon(AppIcons.favorito),
+                    selectedIcon: AppIcon(AppIcons.favoritoCheio),
                     label: 'Salvos',
                   ),
                   NavigationDestination(
-                    icon: Icon(Icons.person_outline),
-                    selectedIcon: Icon(Icons.person),
+                    icon: AppIcon(AppIcons.perfil),
+                    selectedIcon: AppIcon(AppIcons.perfil),
                     label: 'Perfil',
                   ),
                 ],
